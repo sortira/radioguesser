@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f3">
+    <meta name="description" content="Listen to live radio from around the world and guess where the signal comes from.">
+    <title>RadioGuesser — listen to the world</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="game">
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="index.html" aria-label="RadioGuesser home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>radio<span class="wordmark-light">guesser</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> A little window into everywhere</div>
+        <div class="session-stats">
+          <div class="score-chip"><span>SESSION SCORE</span><strong id="total-score">0</strong></div>
+          <div class="score-chip streak-chip"><span>CLOSE STREAK</span><strong id="streak-count">0</strong></div>
+        </div>
+      </header>
+
+      <nav class="game-toolbar" aria-label="Session controls">
+        <div class="toolbar-session-controls">
+          <div class="toolbar-navigation">
+            <a class="toolbar-control" href="index.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5v9a.5.5 0 0 1-.5.5h-5v-6h-5v6h-5a.5.5 0 0 1-.5-.5z"/></svg>
+              <span>SESSION MENU</span>
+            </a>
+            <button id="open-summary" class="toolbar-control" type="button" aria-describedby="summary-hint" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 16v-5m6 5V6m6 10V9"/></svg>
+              <span>SESSION SUMMARY</span>
+            </button>
+          </div>
+          <span id="summary-hint" class="toolbar-hint">Complete your first guess to unlock your summary.</span>
+        </div>
+        <div class="game-share">
+          <span>SHARE YOUR SCORE</span>
+          <a id="game-share-x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share your score on X">
+            <svg class="platform-logo x-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19 9.46 12.504h-7.406l-5.8-7.584-6.64 7.584H.473l8.6-9.83L0 1.153h7.594l5.24 6.93zm-1.293 19.49h2.039L6.486 3.24H4.298z"/></svg>
+            <span>X</span>
+          </a>
+          <a id="game-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share your score on WhatsApp">
+            <svg class="platform-logo whatsapp-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.8-1-.9-1.8-2-2-2.9-.3-.8-.1-1.5.3-2.1Z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </nav>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span id="round-number">SIGNAL 01</span><span class="eyebrow-divider">/</span> NO RUSH, NO ENDING</p>
+          <h1>Tune in.<br><em>Find the signal.</em></h1>
+        </div>
+        <p class="intro-copy"><span id="player-greeting">A voice, a song, a place somewhere out there.</span><br>Listen for a moment, then drop a pin where you think it lives.</p>
+      </section>
+
+      <section class="game-layout" aria-label="Radio guessing game">
+        <aside class="listen-panel">
+          <div class="panel-topline"><span>ON AIR, SOMEWHERE</span><span class="signal-status"><i></i> <span id="status-label">FINDING A SIGNAL</span></span></div>
+
+          <div class="station-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-center"><span class="art-dot"></span></div>
+            <span class="art-coordinate art-coord-left">N 00° 00′</span>
+            <span class="art-coordinate art-coord-right">E 00° 00′</span>
+            <span class="art-label">LIVE TRANSMISSION <span>· · ·</span></span>
+          </div>
+
+          <div class="station-info">
+            <p class="station-overline" id="station-overline">YOUR NEXT SIGNAL IS READY</p>
+            <h2 id="station-name">A voice from somewhere</h2>
+            <p id="station-meta" class="station-meta">Press play and let the world come to you.</p>
+          </div>
+
+          <div class="player">
+            <button id="play-button" class="play-button" type="button" aria-label="Play live radio" disabled>
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM15 5h4v14h-4z"/></svg>
+            </button>
+            <div class="player-copy"><strong id="player-title">Connecting to the airwaves</strong><span id="player-subtitle">One moment, please</span></div>
+            <div class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="listen-footer">
+            <span>Want a different station?</span>
+            <button id="skip-button" class="text-button" type="button" disabled>SKIP STATION <span aria-hidden="true">→</span></button>
+          </div>
+          <audio id="radio-audio" preload="none"></audio>
+          <p id="audio-error" class="audio-error" role="status" hidden></p>
+        </aside>
+
+        <section class="map-panel" aria-label="World map">
+          <div id="map" role="application" aria-label="Interactive world map. Click to place your guess."></div>
+          <div class="map-instructions"><span class="pin-icon" aria-hidden="true"></span><span id="map-hint">CLICK THE MAP TO PLACE YOUR GUESS</span></div>
+          <div class="map-zoom-note">A whole world of possibilities.</div>
+          <button id="guess-button" class="guess-button" type="button" disabled>MAKE YOUR GUESS <span aria-hidden="true">→</span></button>
+          <div id="result-card" class="result-card" aria-live="polite" hidden>
+            <div class="result-heading"><span class="result-check">✓</span><span id="result-title">A lovely guess.</span></div>
+            <div class="result-stats"><span id="result-distance">— km away</span><strong id="result-points">+0</strong></div>
+            <p id="result-location"></p>
+            <p class="next-hint">Ready to hear another place?</p>
+            <button id="next-button" class="next-button" type="button">NEXT STATION <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+      </section>
+
+      <footer class="game-footer">
+        <div class="game-footer-note"><span>RADIOGUESSER</span><span>MADE FOR THE JOY OF GETTING A LITTLE LOST</span></div>
+        <div class="game-footer-links">
+          <a href="https://aritro.is-a.dev" target="_blank" rel="noopener noreferrer">ARITRO.IS-A.DEV</a>
+          <a href="https://x.com/silicognition" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://github.com/sortira" target="_blank" rel="noopener noreferrer">GITHUB</a>
+          <a href="https://linkedin.com/in/aritroshome" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+        </div>
+      </footer>
+    </main>
+    <dialog id="session-summary" class="session-dialog" aria-labelledby="summary-heading">
+      <div class="summary-dialog-top">
+        <p class="eyebrow">YOUR LISTENING SO FAR</p>
+        <button id="close-summary" class="dialog-close" type="button" aria-label="Close session summary">CLOSE</button>
+      </div>
+      <h2 id="summary-heading">Session summary</h2>
+      <div class="summary-totals">
+        <div><span>SESSION SCORE</span><strong id="summary-score">0</strong></div>
+        <div><span>SIGNALS FOUND</span><strong id="summary-rounds">0</strong></div>
+        <div><span>BEST CLOSE STREAK</span><strong id="summary-best-streak">0</strong></div>
+      </div>
+      <div class="continent-highlights">
+        <article><span>MOST ACCURATE CONTINENT</span><strong id="summary-most">Not enough signals yet</strong></article>
+        <article><span>LEAST ACCURATE CONTINENT</span><strong id="summary-least">Not enough signals yet</strong></article>
+      </div>
+      <p class="summary-method">Ranked by average distance from your guess to the station. Lower is more accurate.</p>
+      <p id="summary-empty" class="summary-empty" hidden>Find signals in more places to compare continent accuracy.</p>
+      <ul id="continent-breakdown" class="continent-breakdown" aria-label="Average distance by continent"></ul>
+    </dialog>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

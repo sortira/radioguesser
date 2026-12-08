@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f3">
+    <meta name="description" content="A quiet geography game played with live radio from around the world.">
+    <title>RadioGuesser — listen to the world</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" sizes="any">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-page="home">
+    <main class="app-shell home-shell">
+      <header class="topbar">
+        <a class="wordmark" href="index.html" aria-label="RadioGuesser home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>radio<span class="wordmark-light">guesser</span></span>
+        </a>
+        <a class="home-nav-link" href="#how-to-play">HOW TO PLAY <span aria-hidden="true">↓</span></a>
+        <span class="topbar-note"><span class="live-dot"></span> A little window into everywhere</span>
+      </header>
+
+      <section class="home-hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span>LIVE RADIO</span><span class="eyebrow-divider">/</span> A WORLD OF PLACES</p>
+          <h1>Listen closely.<br><em>Place yourself.</em></h1>
+          <p class="hero-description">Tune in to a real radio station somewhere on Earth. Listen for a little while, then use what you hear to find its home on the map.</p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#your-session">START EXPLORING <span aria-hidden="true">→</span></a>
+            <a class="quiet-link" href="#how-to-play">HOW IT WORKS</a>
+          </div>
+          <p class="hero-note">No timer. No pressure. Just the world on the radio.</p>
+        </div>
+        <div class="home-art" aria-hidden="true">
+          <div class="home-art-grid"></div>
+          <span class="home-art-label"><i></i> LIVE RADIO · AROUND THE WORLD</span>
+          <svg class="home-world-map" viewBox="0 0 640 380" aria-hidden="true">
+            <path class="home-map-grid" d="M72 115c145-52 351-52 496 0M72 190c145-42 351-42 496 0M72 265c145-52 351-52 496 0M180 64c-39 82-39 170 0 252M320 49c-23 92-23 190 0 282M460 64c39 82 39 170 0 252"/>
+            <path class="home-map-land" d="m92 105 22-21 34-8 33 8 28 20 9 18-12 15-21 5-9 20-18 4-11 20-16-12-9-18-22-9-15-17-10-13z"/>
+            <path class="home-map-land" d="m192 181 21-5 19 11 8 18-8 18 12 18-10 19-4 23-12 27-10-13-3-19-11-18-4-22-12-16 5-20z"/>
+            <path class="home-map-land" d="m192 69 14-8 18 5 8 10-10 12-18-2z"/>
+            <path class="home-map-land" d="m286 112 18-12 19 3 12 13-9 13-21 2-15-8z"/>
+            <path class="home-map-land" d="m293 143 25-7 22 13 10 23-9 26-9 26-17 24-13-13-6-21-10-21-5-24 3-17z"/>
+            <path class="home-map-land" d="m337 106 29-16 42 1 36 10 37-1 35 14 12 20-18 15-25-3-17 16-23-8-17 13-24-9-19 8-20-15-22 4-14-17-1-18z"/>
+            <path class="home-map-land" d="m464 231 17-11 22 4 16 15-8 17-20 8-18-8-12-13z"/>
+            <path class="home-map-route" d="M172 150c68-62 151-67 239 7"/>
+            <circle class="home-guess-ring" cx="172" cy="150" r="13"/>
+            <circle class="home-guess-dot" cx="172" cy="150" r="5"/>
+            <path class="home-station-pin" d="M411 153c0-15 12-27 27-27s27 12 27 27c0 20-27 49-27 49s-27-29-27-49z"/>
+            <circle class="home-station-core" cx="438" cy="152" r="7"/>
+            <path class="home-signal-wave" d="M470 138c9 8 9 20 0 28m7-36c14 12 14 32 0 44"/>
+            <g class="home-map-tag" transform="translate(96 182)">
+              <rect width="86" height="23" rx="4"/>
+              <text x="10" y="15">YOUR GUESS</text>
+            </g>
+            <g class="home-map-tag home-map-tag-live" transform="translate(420 216)">
+              <rect width="96" height="23" rx="4"/>
+              <text x="10" y="15">LIVE STATION</text>
+            </g>
+          </svg>
+          <div class="home-art-caption">
+            <span class="home-art-caption-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span><small>LISTEN FOR A CLUE</small><strong>Find the station on the map</strong></span>
+          </div>
+          <span class="home-art-coord">LIVE · SOMEWHERE ON EARTH</span>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-to-play">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A GENTLE KIND OF GUESSING GAME</p>
+            <h2>A map you can <em>hear.</em></h2>
+          </div>
+          <p>Every round is a new little window into somewhere else.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Find a frequency</h3>
+            <p>We sample live, geolocated stations across countries and continents through the <a href="https://www.radio-browser.info/" target="_blank" rel="noopener noreferrer">Radio Browser API</a>, then tune into one. The source stays a mystery until your guess is in.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Listen for a clue</h3>
+            <p>Catch a language, a rhythm, an accent, or a feeling. There is no countdown, so take all the time you need.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Drop your pin</h3>
+            <p>Place your guess anywhere on the world map. See how far you were, earn points, then tune into another signal.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-session-section" id="your-session">
+        <div class="session-card">
+          <div class="session-card-heading">
+            <div>
+              <p class="eyebrow">SAVED ON THIS DEVICE</p>
+              <h2 id="home-greeting">Your next signal is waiting.</h2>
+            </div>
+            <span class="local-badge"><i></i> LOCAL SESSION</span>
+          </div>
+          <div class="session-preview" id="session-preview" hidden>
+            <div><span>SESSION SCORE</span><strong id="home-score">0</strong></div>
+            <div><span>SIGNALS FOUND</span><strong id="home-rounds">0</strong></div>
+            <div><span>CLOSE-GUESS STREAK</span><strong id="home-streak">0</strong></div>
+          </div>
+          <label class="name-field" for="player-name">
+            <span>YOUR NAME <small>OPTIONAL</small></span>
+            <span class="name-input-wrap">
+              <input id="player-name" name="player-name" type="text" maxlength="24" autocomplete="nickname" placeholder="What should we call you?">
+              <button id="save-name" type="button" class="save-name-button">SAVE</button>
+            </span>
+          </label>
+          <p class="profile-status" id="profile-status" role="status">Your name and session stay in this browser.</p>
+          <div class="session-actions">
+            <button id="start-session" class="primary-button" type="button">START A NEW SESSION <span aria-hidden="true">→</span></button>
+            <button id="resume-session" class="secondary-button" type="button" hidden><span id="resume-label">RESUME SESSION</span><span aria-hidden="true">→</span></button>
+            <a id="home-summary" class="secondary-button" href="game.html#summary" hidden>SESSION SUMMARY <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="session-note" id="session-note">Your score and close-guess streak are saved on this device. A streak counts consecutive guesses within 250 km.</p>
+        </div>
+        <aside class="home-share-card">
+          <p class="eyebrow">PASS THE FREQUENCY ALONG</p>
+          <h3>Know someone who likes getting a little lost?</h3>
+          <p>Send them a link and see where their ears take them.</p>
+          <div class="share-actions">
+            <a class="share-link" id="home-share-x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share RadioGuesser on X">
+              <svg class="platform-logo x-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19 9.46 12.504h-7.406l-5.8-7.584-6.64 7.584H.473l8.6-9.83L0 1.153h7.594l5.24 6.93zm-1.293 19.49h2.039L6.486 3.24H4.298z"/></svg>
+              <span>X</span>
+            </a>
+            <a class="share-link" id="home-share-whatsapp" href="#" target="_blank" rel="noopener noreferrer" aria-label="Share RadioGuesser on WhatsApp">
+              <svg class="platform-logo whatsapp-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1 1 20 11.6Z"/><path d="M9 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.7-.1l1.5.7c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.4-1.8-1-.9-1.8-2-2-2.9-.3-.8-.1-1.5.3-2.1Z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </aside>
+      </section>
+
+      <section class="creator-section" id="connect">
+        <div class="creator-copy">
+          <p class="eyebrow">A NOTE FROM THE MAKER</p>
+          <h2>Built for curious ears<br>and wandering minds.</h2>
+        </div>
+        <p class="creator-description">RadioGuesser is a small, independent experiment in slowing down and listening to the world. I’m Aritro — come say hello, or find more of what I make.</p>
+        <div class="creator-links" aria-label="Connect with Aritro">
+          <a href="https://aritro.is-a.dev" target="_blank" rel="noopener noreferrer"><span>WEBSITE</span><strong>aritro.is-a.dev →</strong></a>
+          <a href="https://x.com/silicognition" target="_blank" rel="noopener noreferrer"><span>X</span><strong>@silicognition →</strong></a>
+          <a href="https://github.com/sortira" target="_blank" rel="noopener noreferrer"><span>GITHUB</span><strong>sortira →</strong></a>
+          <a href="https://linkedin.com/in/aritroshome" target="_blank" rel="noopener noreferrer"><span>LINKEDIN</span><strong>aritroshome →</strong></a>
+        </div>
+      </section>
+
+      <footer class="page-footer home-footer">
+        <a class="footer-wordmark" href="index.html">RADIOGUESSER</a>
+        <span>MADE FOR THE JOY OF GETTING A LITTLE LOST</span>
+        <a href="#your-session">BACK TO YOUR SESSION ↑</a>
+      </footer>
+    </main>
+    <script src="home.js"></script>
+  </body>
+</html>
